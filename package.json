@@ -1,6 +1,6 @@
 {
   "name": "@reachora-ai/sales-agent",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Review inbound sales replies and draft responses from approved product facts.",
   "type": "module",
   "license": "MIT",

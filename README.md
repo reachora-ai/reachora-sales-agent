@@ -13,6 +13,24 @@ npm test
 
 The first command returns `do_not_contact`. Local mode runs without network access or credentials.
 
+To install the CLI without cloning, download the `.tgz` from the [GitHub release](https://github.com/reachora-ai/reachora-sales-agent/releases/tag/v0.1.1) and run `npm install -g ./reachora-ai-sales-agent-0.1.1.tgz`.
+
+## Try a human review queue
+
+Run the example to see how three fictional inbox messages move through the agent and a review queue.
+
+```sh
+node examples/review-queue.mjs
+node examples/review-queue.mjs --decide approve
+node examples/review-queue.mjs --decide reject
+```
+
+The pricing question produces a draft from the supplied price and seat count. Approve or reject that draft with the corresponding command. A discount request stays pending for a human, and an opt-out goes into the do-not-contact list. Each run starts with the same fixtures and prints the new state as JSON. The example uses a fixed draft provider and keeps state in memory.
+
+Use [the example source](examples/review-queue.mjs) to connect `reviewReply` to your application's queue. Store decisions and contact preferences using your own inbox or CRM.
+
+## Generate a draft with OpenAI
+
 To try draft generation, set `OPENAI_API_KEY` in your environment and enable the model explicitly. You can set `OPENAI_MODEL` to another model that supports Structured Outputs.
 
 ```sh
@@ -39,5 +57,7 @@ Each action is a recommendation for your application. The CLI reads a file and r
 ## Contribute
 
 Issues and pull requests with a reproducible scenario are welcome. Use fictional people and products in examples and tests. Run `npm test` before submitting.
+
+If you try the review queue in your own workflow, share the step you used it for, the expected decision and the observed result. Fictional inputs are enough to reproduce an issue.
 
 Released under the [MIT License](LICENSE).

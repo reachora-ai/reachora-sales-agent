@@ -1,0 +1,10 @@
+{
+  "message": "How much is the Pilot plan? Please keep this in writing.",
+  "history": [
+    { "role": "seller", "text": "I can send you details about the Pilot plan." }
+  ],
+  "facts": [
+    "The Pilot plan costs $49 per workspace per month.",
+    "The Pilot plan includes three seats."
+  ]
+}

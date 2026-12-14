@@ -17,7 +17,7 @@ To install the CLI without cloning, download the `.tgz` from the [GitHub release
 
 ## Try a human review queue
 
-Run the example to see how three fictional inbox messages move through the agent and a review queue.
+Run the example to see how four fictional inbox messages move through the agent and a review queue.
 
 ```sh
 node examples/review-queue.mjs
@@ -25,7 +25,7 @@ node examples/review-queue.mjs --decide approve
 node examples/review-queue.mjs --decide reject
 ```
 
-The pricing question produces a draft from the supplied price and seat count. Approve or reject that draft with the corresponding command. A discount request stays pending for a human, and an opt-out goes into the do-not-contact list. Each run starts with the same fixtures and prints the new state as JSON. The example uses a fixed draft provider and keeps state in memory.
+The pricing question produces a draft from the supplied price and seat count. Approve or reject that draft with the corresponding command. A discount request stays pending for a human, an opt-out goes into the do-not-contact list, and a request to contact the buyer next week appears in a separate follow-up list. Each run starts with the same fixtures and prints the new state as JSON. The example uses a fixed draft provider and keeps state in memory.
 
 Use [the example source](examples/review-queue.mjs) to connect `reviewReply` to your application's queue. Store decisions and contact preferences using your own inbox or CRM.
 

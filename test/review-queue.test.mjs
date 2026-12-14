@@ -10,13 +10,16 @@ for (const [decision, status] of [[null, 'pending'], ['approve', 'approved'], ['
     const args = decision ? [example, '--decide', decision] : [example]
     const result = spawnSync(process.execPath, args, { encoding: 'utf8', timeout: 5000 })
     assert.equal(result.status, 0, result.stderr)
-    const { reviewQueue, doNotContact } = JSON.parse(result.stdout)
+    const { reviewQueue, doNotContact, followUpRequests } = JSON.parse(result.stdout)
     assert.deepEqual(reviewQueue.map(({ id, action, status }) => [id, action, status]), [
       ['pricing', 'review_draft', status],
       ['discount', 'human_review', 'pending'],
     ])
     assert.match(reviewQueue[0].draft, /costs \$49 per workspace per month/)
     assert.deepEqual(doNotContact.map(({ id, action }) => [id, action]), [['stop', 'do_not_contact']])
+    assert.deepEqual(followUpRequests.map(({ id, action, request }) => [id, action, request]), [
+      ['timing', 'follow_up', 'Please check back next week.'],
+    ])
   })
 }
 
